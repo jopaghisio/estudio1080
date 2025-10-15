@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estúdio 1080 - Cerâmica artesanal em Santo Antonio de Lisboa, Florianópolis">
+    <title>Estúdio 1080 - Cerâmica Artesanal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-neutral-50: #fafafa;
+            --color-neutral-400: #a3a3a3;
+            --color-neutral-600: #525252;
+            --color-neutral-700: #404040;
+            --color-neutral-900: #171717;
+            --color-black: #000000;
+            --color-white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: var(--color-neutral-900);
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            text-align: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 6rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            font-weight: 200;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .hero-location {
+            font-size: 1.125rem;
+            opacity: 0.9;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 1rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .bg-neutral-50 {
+            background-color: var(--color-neutral-50);
+        }
+
+        .bg-white {
+            background-color: var(--color-white);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--color-neutral-700);
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            height: 500px;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .about-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Gallery Section */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-description {
+            color: var(--color-neutral-600);
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            cursor: pointer;
+        }
+
+        .gallery-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            aspect-ratio: 1 / 1;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-title {
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-description {
+            color: var(--color-neutral-600);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            max-width: 56rem;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            text-align: center;
+        }
+
+        .contact-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background-color: var(--color-neutral-900);
+            color: var(--color-white);
+            margin-bottom: 1rem;
+        }
+
+        .contact-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .contact-link {
+            color: var(--color-neutral-600);
+            transition: color 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--color-neutral-900);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-neutral-900);
+            color: var(--color-white);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+        }
+
+        .footer-subtitle {
+            color: var(--color-neutral-400);
+        }
+
+        .footer-copyright {
+            color: #737373;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            section {
+                padding: 6rem 2rem;
+            }
+
+            .hero h1 {
+                font-size: 8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.875rem;
+            }
+
+            .about-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <img 
+            src="https://images.unsplash.com/photo-1759847365004-8c17665602a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjZXJhbWljJTIwcG90dGVyeSUyMGFydGlzYW58ZW58MXx8fHwxNzYwNDQ0MDg0fDA&ixlib=rb-4.1.0&q=80&w=1080" 
+            alt="Cerâmica artesanal"
+            class="hero-bg"
+        >
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>1080</h1>
+            <p class="hero-subtitle">Estúdio de Cerâmica</p>
+            <p class="hero-location">Santo Antonio de Lisboa, Florianópolis</p>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="bg-neutral-50">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>Sobre o Estúdio</h2>
+                    <p>
+                        O Estúdio 1080 nasceu da paixão pela cerâmica artesanal e pelo desejo de criar peças únicas que combinam tradição e contemporaneidade.
+                    </p>
+                    <p>
+                        Localizado no charmoso bairro de Santo Antonio de Lisboa, em Florianópolis, nosso ateliê é um espaço dedicado à criação de peças que carregam a essência do feito à mão.
+                    </p>
+                    <p>
+                        Cada peça é modelada com cuidado, respeitando o tempo da argila e o processo artesanal, resultando em objetos únicos que trazem beleza e funcionalidade para o cotidiano.
+                    </p>
+                </div>
+                <div class="about-image-wrapper">
+                    <img 
+                        src="https://images.unsplash.com/photo-1676125105332-608345abe20e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwb3R0ZXJ5JTIwd29ya3Nob3AlMjBzdHVkaW98ZW58MXx8fHwxNzYwNTM1NDU3fDA&ixlib=rb-4.1.0&q=80&w=1080" 
+                        alt="Oficina de cerâmica"
+                        class="about-image"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="bg-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossas Criações</h2>
+                <p class="section-description">
+                    Cada peça é única, modelada e esmaltada artesanalmente em nosso ateliê
+                </p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img 
+                            src="https://images.unsplash.com/photo-1701383700322-007c0fe0a154?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjZXJhbWljJTIwYm93bHMlMjBoYW5kbWFkZXxlbnwxfHx8fDE3NjA1NTI4ODB8MA&ixlib=rb-4.1.0&q=80&w=1080" 
+                            alt="Tigelas"
+                            class="gallery-image"
+                        >
+                    </div>
+                    <h3 class="gallery-title">Tigelas</h3>
+                    <p class="gallery-description">Tigelas artesanais em diversos tamanhos</p>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img 
+                            src="https://images.unsplash.com/photo-1585664428450-1665a336eb19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjZXJhbWljJTIwdmFzZXMlMjBtb2Rlcm58ZW58MXx8fHwxNzYwNDcwNjM0fDA&ixlib=rb-4.1.0&q=80&w=1080" 
+                            alt="Vasos"
+                            class="gallery-image"
+                        >
+                    </div>
+                    <h3 class="gallery-title">Vasos</h3>
+                    <p class="gallery-description">Vasos decorativos contemporâneos</p>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img 
+                            src="https://images.unsplash.com/photo-1759753865666-a6bd3da8971d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjZXJhbWljJTIwcGxhdGVzJTIwYXJ0aXNhbnxlbnwxfHx8fDE3NjA1NTI4ODF8MA&ixlib=rb-4.1.0&q=80&w=1080" 
+                            alt="Pratos"
+                            class="gallery-image"
+                        >
+                    </div>
+                    <h3 class="gallery-title">Pratos</h3>
+                    <p class="gallery-description">Pratos e travessas para sua mesa</p>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img 
+                            src="https://images.unsplash.com/photo-1590422749897-47036da0b0ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjZXJhbWljJTIwY3VwcyUyMGhhbmRtYWRlfGVufDF8fHx8MTc2MDU1Mjg4MXww&ixlib=rb-4.1.0&q=80&w=1080" 
+                            alt="Canecas"
+                            class="gallery-image"
+                        >
+                    </div>
+                    <h3 class="gallery-title">Canecas</h3>
+                    <p class="gallery-description">Canecas e xícaras feitas à mão</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="bg-neutral-50">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contato</h2>
+                <p class="section-description">Entre em contato conosco</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3>Localização</h3>
+                    <p class="gallery-description">
+                        Santo Antonio de Lisboa<br>
+                        Florianópolis, SC
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </div>
+                    <h3>Instagram</h3>
+                    <a href="https://www.instagram.com/estudio1080/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                        @estudio1080
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Email</h3>
+                    <a href="mailto:contato@estudio1080.com" class="contact-link">
+                        contato@estudio1080.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="footer-title">1080</p>
+            <p class="footer-subtitle">Estúdio de Cerâmica • Santo Antonio de Lisboa</p>
+            <p class="footer-copyright">© <span id="year"></span> Estúdio 1080. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Update copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
